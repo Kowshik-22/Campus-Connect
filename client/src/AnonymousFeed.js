@@ -11,9 +11,14 @@ function AnonymousFeed() {
   // ======================
   const fetchPosts = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:5000/api/posts/all"
-      );
+    //   const res = await axios.get(
+    //     // "http://localhost:5000/api/posts/all"
+        
+    //   );
+
+    const res = await axios.get(
+  "https://campus-connect-backend-uq59.onrender.com/api/posts/all"
+);
 
       const anonymousPosts = res.data.filter(
         (p) => p.isAnonymous
@@ -66,11 +71,16 @@ function AnonymousFeed() {
             <p className="mt-2">{post.content}</p>
 
             {post.image && (
-              <img
-                src={`http://localhost:5000/${post.image}`}
-                className="w-full rounded mt-3"
-                alt=""
-              />
+            //   <img
+            //     src={`http://localhost:5000/${post.image}`}
+            //     className="w-full rounded mt-3"
+            //     alt=""
+            //   />
+            <img
+  src={`https://campus-connect-backend-uq59.onrender.com/${post.image}`}
+  className="w-full rounded mt-3"
+  alt=""
+/>
             )}
 
             {/* COMMENTS */}

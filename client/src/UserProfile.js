@@ -14,25 +14,39 @@ function UserProfile() {
   // ======================
   // 🔥 FETCH USER
   // ======================
+  // const fetchUser = async () => {
+  //   try {
+  //     const res = await axios.get(
+  //       `http://localhost:5000/api/users/${id}`
+  //     );
+  //     setUserData(res.data);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
+
   const fetchUser = async () => {
-    try {
-      const res = await axios.get(
-        `http://localhost:5000/api/users/${id}`
-      );
-      setUserData(res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  try {
+    const res = await axios.get(
+      `https://campus-connect-backend-uq59.onrender.com/api/users/${id}`
+    );
+    setUserData(res.data);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   // ======================
   // 🔥 FETCH POSTS
   // ======================
   const fetchPosts = async () => {
     try {
+      // const res = await axios.get(
+      //   "http://localhost:5000/api/posts/all"
+      // );
       const res = await axios.get(
-        "http://localhost:5000/api/posts/all"
-      );
+  "https://campus-connect-backend-uq59.onrender.com/api/posts/all"
+);
 
       const userPosts = res.data.filter(
         (p) => p.userId === id
@@ -50,10 +64,14 @@ function UserProfile() {
   // ======================
   const handleFollow = async () => {
     try {
+      // await axios.put(
+      //   `http://localhost:5000/api/users/follow/${id}`,
+      //   { userId: currentUser._id }
+      // );
       await axios.put(
-        `http://localhost:5000/api/users/follow/${id}`,
-        { userId: currentUser._id }
-      );
+  `https://campus-connect-backend-uq59.onrender.com/api/users/follow/${id}`,
+  { userId: currentUser._id }
+);
 
       fetchUser();
 
@@ -80,11 +98,16 @@ function UserProfile() {
           {/* PROFILE IMAGE */}
           <div className="w-24 h-24 mx-auto mb-3">
             {userData.profilePic ? (
+              // <img
+              //   src={`http://localhost:5000/${userData.profilePic}`}
+              //   alt=""
+              //   className="rounded-full w-full h-full object-cover"
+              // />
               <img
-                src={`http://localhost:5000/${userData.profilePic}`}
-                alt=""
-                className="rounded-full w-full h-full object-cover"
-              />
+  src={`https://campus-connect-backend-uq59.onrender.com/${userData.profilePic}`}
+  alt=""
+  className="rounded-full w-full h-full object-cover"
+/>
             ) : userData.avatar ? (
               <img
                 src={userData.avatar}
@@ -159,11 +182,16 @@ function UserProfile() {
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10">
                 {post.userProfilePic ? (
+                  // <img
+                  //   src={`http://localhost:5000/${post.userProfilePic}`}
+                  //   className="w-full h-full rounded-full object-cover"
+                  //   alt=""
+                  // />
                   <img
-                    src={`http://localhost:5000/${post.userProfilePic}`}
-                    className="w-full h-full rounded-full object-cover"
-                    alt=""
-                  />
+  src={`https://campus-connect-backend-uq59.onrender.com/${post.userProfilePic}`}
+  className="w-full h-full rounded-full object-cover"
+  alt=""
+/>
                 ) : post.userAvatar ? (
                   <img
                     src={post.userAvatar}
@@ -196,11 +224,16 @@ function UserProfile() {
 
             {/* IMAGE */}
             {post.image && (
+              // <img
+              //   src={`http://localhost:5000/${post.image}`}
+              //   className="w-full rounded mt-2"
+              //   alt=""
+              // />
               <img
-                src={`http://localhost:5000/${post.image}`}
-                className="w-full rounded mt-2"
-                alt=""
-              />
+  src={`https://campus-connect-backend-uq59.onrender.com/${post.image}`}
+  className="w-full rounded mt-2"
+  alt=""
+/>
             )}
 
             {/* LIKES */}

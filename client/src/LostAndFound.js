@@ -19,9 +19,12 @@ function LostAndFound() {
   // ======================
   const fetchItems = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:5000/api/lost/all"
-      );
+    //   const res = await axios.get(
+    //     "http://localhost:5000/api/lost/all"
+    //   );
+    const res = await axios.get(
+  "https://campus-connect-backend-uq59.onrender.com/api/lost/all"
+);
       setItems(res.data);
     } catch (error) {
       console.log("FETCH ERROR:", error);
@@ -46,20 +49,34 @@ function LostAndFound() {
         const formData = new FormData();
         formData.append("image", file);
 
+        // const uploadRes = await axios.post(
+        //   "http://localhost:5000/api/upload/post",
+        //   formData
+        // );
         const uploadRes = await axios.post(
-          "http://localhost:5000/api/upload/post",
-          formData
-        );
+  "https://campus-connect-backend-uq59.onrender.com/api/upload/post",
+  formData);
 
         imagePath = uploadRes.data.filePath;
       }
 
-      await axios.post("http://localhost:5000/api/lost/create", {
-        ...form,
-        image: imagePath,
-        userId: user._id,
-        userName: user.name,
-      });
+    //   await axios.post("http://localhost:5000/api/lost/create", {
+    //     ...form,
+    //     image: imagePath,
+    //     userId: user._id,
+    //     userName: user.name,
+    //   });
+    await axios.post(
+  "https://campus-connect-backend-uq59.onrender.com/api/lost/create",
+  {
+    ...form,
+    image: imagePath,
+    userId: user._id,
+    userName: user.name,
+  }
+);
+
+
 
       // RESET
       setForm({
@@ -82,30 +99,51 @@ function LostAndFound() {
   // ======================
   // 🔥 MARK AS FOUND
   // ======================
-  const handleResolve = async (id) => {
-    try {
-      await axios.put(
-        `http://localhost:5000/api/lost/resolve/${id}`
-      );
-      fetchItems();
-    } catch (error) {
-      console.log("RESOLVE ERROR:", error);
-    }
-  };
+//   const handleResolve = async (id) => {
+//     try {
+//       await axios.put(
+//         `http://localhost:5000/api/lost/resolve/${id}`
+//       );
+//       fetchItems();
+//     } catch (error) {
+//       console.log("RESOLVE ERROR:", error);
+//     }
+//   };
+const handleResolve = async (id) => {
+  try {
+    await axios.put(
+      `https://campus-connect-backend-uq59.onrender.com/api/lost/resolve/${id}`
+    );
+    fetchItems();
+  } catch (error) {
+    console.log("RESOLVE ERROR:", error);
+  }
+};
 
   // ======================
   // 🔥 DELETE
   // ======================
-  const handleDelete = async (id) => {
-    try {
-      await axios.delete(
-        `http://localhost:5000/api/lost/${id}`
-      );
-      fetchItems();
-    } catch (error) {
-      console.log("DELETE ERROR:", error);
-    }
-  };
+//   const handleDelete = async (id) => {
+//     try {
+//       await axios.delete(
+//         `http://localhost:5000/api/lost/${id}`
+//       );
+//       fetchItems();
+//     } catch (error) {
+//       console.log("DELETE ERROR:", error);
+//     }
+//   };
+const handleDelete = async (id) => {
+  try {
+    await axios.delete(
+      `https://campus-connect-backend-uq59.onrender.com/api/lost/${id}`
+    );
+    fetchItems();
+  } catch (error) {
+    console.log("DELETE ERROR:", error);
+  }
+};
+
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
@@ -218,11 +256,16 @@ function LostAndFound() {
 
             {/* 🔥 IMAGE DISPLAY */}
             {item.image && (
-              <img
-                src={`http://localhost:5000/${item.image}`}
-                className="w-full rounded mt-2"
-                alt=""
-              />
+            //   <img
+            //     src={`http://localhost:5000/${item.image}`}
+            //     className="w-full rounded mt-2"
+            //     alt=""
+            //   />
+            <img
+  src={`https://campus-connect-backend-uq59.onrender.com/${item.image}`}
+  className="w-full rounded mt-2"
+  alt=""
+/>
             )}
 
             <p className="text-sm text-gray-500 mt-1">

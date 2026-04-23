@@ -11,31 +11,54 @@ function Notifications() {
   // ======================
   // 🔥 FETCH NOTIFICATIONS
   // ======================
+  // const fetchNotifications = async () => {
+  //   try {
+  //     const res = await axios.get(
+  //       `http://localhost:5000/api/notifications/${user._id}`
+  //     );
+
+  //     setNotifications(res.data || []);
+
+  //   } catch (error) {
+  //     console.log("FETCH ERROR:", error);
+  //   }
+  // };
+
   const fetchNotifications = async () => {
-    try {
-      const res = await axios.get(
-        `http://localhost:5000/api/notifications/${user._id}`
-      );
+  try {
+    const res = await axios.get(
+      `https://campus-connect-backend-uq59.onrender.com/api/notifications/${user._id}`
+    );
 
-      setNotifications(res.data || []);
+    setNotifications(res.data || []);
 
-    } catch (error) {
-      console.log("FETCH ERROR:", error);
-    }
-  };
+  } catch (error) {
+    console.log("FETCH ERROR:", error);
+  }
+};
 
   // ======================
   // 🔥 MARK AS READ
   // ======================
+  // const markAsRead = async () => {
+  //   try {
+  //     await axios.put(
+  //       `http://localhost:5000/api/notifications/read/${user._id}`
+  //     );
+  //   } catch (error) {
+  //     console.log("READ ERROR:", error);
+  //   }
+  // };
+
   const markAsRead = async () => {
-    try {
-      await axios.put(
-        `http://localhost:5000/api/notifications/read/${user._id}`
-      );
-    } catch (error) {
-      console.log("READ ERROR:", error);
-    }
-  };
+  try {
+    await axios.put(
+      `https://campus-connect-backend-uq59.onrender.com/api/notifications/read/${user._id}`
+    );
+  } catch (error) {
+    console.log("READ ERROR:", error);
+  }
+};
 
   // ======================
   // 🔥 HANDLE CLICK

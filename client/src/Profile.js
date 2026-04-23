@@ -29,54 +29,97 @@ function Profile() {
   // ======================
   // 🔥 FETCH USER DATA
   // ======================
+  // const fetchUser = async () => {
+  //   try {
+  //     const res = await axios.get(
+  //       `http://localhost:5000/api/users/${user._id}`
+  //     );
+  //     setUserData(res.data);
+  //     setBio(res.data.bio || "");
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
   const fetchUser = async () => {
-    try {
-      const res = await axios.get(
-        `http://localhost:5000/api/users/${user._id}`
-      );
-      setUserData(res.data);
-      setBio(res.data.bio || "");
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  try {
+    const res = await axios.get(
+      `https://campus-connect-backend-uq59.onrender.com/api/users/${user._id}`
+    );
+
+    setUserData(res.data);
+    setBio(res.data.bio || "");
+
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   // ======================
   // 🔥 FETCH POSTS
   // ======================
+  // const fetchMyPosts = async () => {
+  //   try {
+  //     const res = await axios.get("http://localhost:5000/api/posts/all");
+
+  //     const myPosts = res.data.filter(
+  //       (post) => post.userId === user._id
+  //     );
+
+  //     setPosts(myPosts);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
   const fetchMyPosts = async () => {
-    try {
-      const res = await axios.get("http://localhost:5000/api/posts/all");
+  try {
+    const res = await axios.get(
+      "https://campus-connect-backend-uq59.onrender.com/api/posts/all"
+    );
 
-      const myPosts = res.data.filter(
-        (post) => post.userId === user._id
-      );
+    const myPosts = res.data.filter(
+      (post) => post.userId === user._id
+    );
 
-      setPosts(myPosts);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+    setPosts(myPosts);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   // ======================
   // 🔥 UPDATE BIO
   // ======================
+  // const handleBioUpdate = async () => {
+  //   try {
+  //     const res = await axios.put(
+  //       `http://localhost:5000/api/users/${user._id}`,
+  //       { bio }
+  //     );
+
+  //     localStorage.setItem("user", JSON.stringify(res.data));
+  //     setUserData(res.data);
+  //     alert("Bio updated ✅");
+
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
+
   const handleBioUpdate = async () => {
-    try {
-      const res = await axios.put(
-        `http://localhost:5000/api/users/${user._id}`,
-        { bio }
-      );
+  try {
+    const res = await axios.put(
+      `https://campus-connect-backend-uq59.onrender.com/api/users/${user._id}`,
+      { bio }
+    );
 
-      localStorage.setItem("user", JSON.stringify(res.data));
-      setUserData(res.data);
-      alert("Bio updated ✅");
+    localStorage.setItem("user", JSON.stringify(res.data));
+    setUserData(res.data);
+    alert("Bio updated ✅");
 
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
+  } catch (error) {
+    console.log(error);
+  }
+};
   // ======================
   // 🔥 UPLOAD PROFILE PIC
   // ======================
@@ -87,9 +130,12 @@ function Profile() {
     formData.append("image", image);
 
     try {
-      const res = await axios.post(
-        `http://localhost:5000/api/upload/${user._id}`,
-        formData
+      // const res = await axios.post(
+      //   `http://localhost:5000/api/upload/${user._id}`,
+      //   formData
+       const res = await axios.post(
+      `https://campus-connect-backend-uq59.onrender.com/api/upload/${user._id}`,
+      formData
       );
 
       localStorage.setItem("user", JSON.stringify(res.data.user));
@@ -104,20 +150,35 @@ function Profile() {
   // ======================
   // 🔥 SELECT AVATAR
   // ======================
+  // const handleAvatar = async (avatar) => {
+  //   try {
+  //     const res = await axios.put(
+  //       `http://localhost:5000/api/users/avatar/${user._id}`,
+  //       { avatar }
+  //     );
+
+  //     localStorage.setItem("user", JSON.stringify(res.data));
+  //     fetchUser();
+
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
+
   const handleAvatar = async (avatar) => {
-    try {
-      const res = await axios.put(
-        `http://localhost:5000/api/users/avatar/${user._id}`,
-        { avatar }
-      );
+  try {
+    const res = await axios.put(
+      `https://campus-connect-backend-uq59.onrender.com/api/users/avatar/${user._id}`,
+      { avatar }
+    );
 
-      localStorage.setItem("user", JSON.stringify(res.data));
-      fetchUser();
+    localStorage.setItem("user", JSON.stringify(res.data));
+    fetchUser();
 
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   useEffect(() => {
     fetchUser();
@@ -137,11 +198,17 @@ function Profile() {
           {/* PROFILE IMAGE */}
           <div className="w-24 h-24 mx-auto mb-3">
             {userData.profilePic ? (
+              // <img
+              //   src={`http://localhost:5000/${userData.profilePic}`}
+              //   className="w-full h-full rounded-full object-cover"
+              //   alt=""
+              // />
               <img
-                src={`http://localhost:5000/${userData.profilePic}`}
-                className="w-full h-full rounded-full object-cover"
-                alt=""
-              />
+  src={`https://campus-connect-backend-uq59.onrender.com/${userData.profilePic}`}
+  className="w-full h-full rounded-full object-cover"
+  alt=""
+/>
+
             ) : userData.avatar ? (
               <img
                 src={userData.avatar}
@@ -240,11 +307,17 @@ function Profile() {
 
             {/* 🔥 IMAGE */}
             {post.image && (
+              // <img
+              //   src={`http://localhost:5000/${post.image}`}
+              //   className="w-full rounded mt-2"
+              //   alt=""
+              // />
               <img
-                src={`http://localhost:5000/${post.image}`}
-                className="w-full rounded mt-2"
-                alt=""
-              />
+  src={`https://campus-connect-backend-uq59.onrender.com/${post.image}`}
+  className="w-full rounded mt-2"
+  alt=""
+/>
+
             )}
 
             <div className="text-sm text-gray-500 mt-2">

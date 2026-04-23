@@ -177,9 +177,13 @@ function Chat() {
   // ======================
   const fetchReceiver = async () => {
     try {
+      // const res = await axios.get(
+      //   `http://localhost:5000/api/users/${id}`
+      // );
+
       const res = await axios.get(
-        `http://localhost:5000/api/users/${id}`
-      );
+  `https://campus-connect-backend-uq59.onrender.com/api/users/${id}`
+);
       setReceiverName(res.data.name);
     } catch (error) {
       console.log("RECEIVER ERROR:", error);
@@ -191,9 +195,12 @@ function Chat() {
   // ======================
   const fetchMessages = async () => {
     try {
+      // const res = await axios.get(
+      //   `http://localhost:5000/api/messages/${user._id}/${id}`
+      // );
       const res = await axios.get(
-        `http://localhost:5000/api/messages/${user._id}/${id}`
-      );
+  `https://campus-connect-backend-uq59.onrender.com/api/messages/${user._id}/${id}`
+);
       setMessages(res.data);
     } catch (error) {
       console.log("FETCH MESSAGE ERROR:", error);
@@ -207,13 +214,23 @@ function Chat() {
     if (!text.trim()) return;
 
     try {
-      await axios.post("http://localhost:5000/api/messages/send", {
-        senderId: user._id,
-        senderName: user.name,        // ✅ important
-        receiverId: id,
-        receiverName: receiverName,   // ✅ important
-        text,
-      });
+      // await axios.post("http://localhost:5000/api/messages/send", {
+      //   senderId: user._id,
+      //   senderName: user.name,        // ✅ important
+      //   receiverId: id,
+      //   receiverName: receiverName,   // ✅ important
+      //   text,
+      // });
+      await axios.post(
+  "https://campus-connect-backend-uq59.onrender.com/api/messages/send",
+  {
+    senderId: user._id,
+    senderName: user.name,
+    receiverId: id,
+    receiverName: receiverName,
+    text,
+  }
+);
 
       setText("");
       fetchMessages();

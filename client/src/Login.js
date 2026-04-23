@@ -14,11 +14,16 @@ function Login() {
       return;
     }
 
+    // try {
+    //   const res = await axios.post(
+    //     "http://localhost:5000/api/users/login",
+    //     { email, password }
+    //   );
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/users/login",
-        { email, password }
-      );
+  const res = await axios.post(
+    "https://campus-connect-backend-uq59.onrender.com/api/users/login",
+    { email, password }
+  );
 
       // 🔥 STORE USER
       localStorage.setItem("user", JSON.stringify(res.data.user));

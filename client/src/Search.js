@@ -119,18 +119,26 @@ function Search() {
   const handleSearch = async () => {
     if (!query.trim()) return;
 
+    // const res = await axios.get(
+    //   `http://localhost:5000/api/users/search?q=${query}`
+    // );
+
     const res = await axios.get(
-      `http://localhost:5000/api/users/search?q=${query}`
-    );
+  `https://campus-connect-backend-uq59.onrender.com/api/users/search?q=${query}`
+);
 
     setUsers(res.data || []);
   };
 
   const handleFollow = async (id) => {
+    // await axios.put(
+    //   `http://localhost:5000/api/users/follow/${id}`,
+    //   { userId: currentUser._id }
+    // );
     await axios.put(
-      `http://localhost:5000/api/users/follow/${id}`,
-      { userId: currentUser._id }
-    );
+  `https://campus-connect-backend-uq59.onrender.com/api/users/follow/${id}`,
+  { userId: currentUser._id }
+);
 
     setUsers((prev) =>
       prev.map((u) => {
@@ -193,11 +201,16 @@ function Search() {
             >
               <div className="w-12 h-12">
                 {user.profilePic ? (
+                  // <img
+                  //   src={`http://localhost:5000/${user.profilePic}`}
+                  //   className="w-full h-full rounded-full object-cover"
+                  //   alt=""
+                  // />
                   <img
-                    src={`http://localhost:5000/${user.profilePic}`}
-                    className="w-full h-full rounded-full object-cover"
-                    alt=""
-                  />
+  src={`${BASE_URL}/${user.profilePic}`}
+  className="w-full h-full rounded-full object-cover"
+  alt=""
+/>
                 ) : user.avatar ? (
                   <img
                     src={user.avatar}

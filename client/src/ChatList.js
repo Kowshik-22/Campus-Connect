@@ -116,9 +116,12 @@ function ChatList() {
   // ======================
   const fetchChats = async () => {
     try {
+      // const res = await axios.get(
+      //   `http://localhost:5000/api/messages/chat-list/${currentUser._id}`
+      // );
       const res = await axios.get(
-        `http://localhost:5000/api/messages/chat-list/${currentUser._id}`
-      );
+  `https://campus-connect-backend-uq59.onrender.com/api/messages/chat-list/${currentUser._id}`
+);
 
       setChats(res.data || []);
 
@@ -132,9 +135,12 @@ function ChatList() {
   // ======================
   const fetchUsers = async () => {
     try {
+      // const res = await axios.get(
+      //   "http://localhost:5000/api/users/search?q="
+      // );
       const res = await axios.get(
-        "http://localhost:5000/api/users/search?q="
-      );
+  "https://campus-connect-backend-uq59.onrender.com/api/users/search?q="
+);
 
       const filtered = res.data.filter(
         (u) => u._id !== currentUser._id

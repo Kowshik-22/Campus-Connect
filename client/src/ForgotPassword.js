@@ -10,12 +10,24 @@ function ForgotPassword() {
   const handleSendOtp = async () => {
     if (!email.trim()) return alert("Enter email");
 
-    try {
-      setLoading(true);
-      await axios.post("http://localhost:5000/api/users/send-otp", { email });
-      alert("OTP sent to your email 📧");
-      navigate("/reset-password", { state: { email } });
-    } catch (err) {
+    // try {
+    //   setLoading(true);
+    //   await axios.post("http://localhost:5000/api/users/send-otp", { email });
+    //   alert("OTP sent to your email 📧");
+    //   navigate("/reset-password", { state: { email } });
+    //}
+     try {
+  setLoading(true);
+
+  await axios.post(
+    "https://campus-connect-backend-uq59.onrender.com/api/users/send-otp",
+    { email }
+  );
+
+  alert("OTP sent to your email 📧");
+  navigate("/reset-password", { state: { email } });
+
+} catch (err) {
       alert(err.response?.data || "Failed to send OTP");
     } finally {
       setLoading(false);

@@ -9,32 +9,59 @@ function Register() {
 
   const navigate = useNavigate();
 
+  // const handleRegister = async () => {
+  //   try {
+  //     await axios.post(
+  //       "http://localhost:5000/api/users/register",
+  //       { name, email, password },
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //       }
+  //     );
+
+  //     alert("Registered successfully 🚀");
+
+  //     // redirect to login
+  //     navigate("/");
+
+  //   } catch (error) {
+  //     console.log(error);
+  //     alert(
+  //       error.response?.data?.message ||
+  //       error.message ||
+  //       "Something went wrong"
+  //     );
+  //   }
+  // };
+
   const handleRegister = async () => {
-    try {
-      await axios.post(
-        "http://localhost:5000/api/users/register",
-        { name, email, password },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+  try {
+    await axios.post(
+      "https://campus-connect-backend-uq59.onrender.com/api/users/register",
+      { name, email, password },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
-      alert("Registered successfully 🚀");
+    alert("Registered successfully 🚀");
 
-      // redirect to login
-      navigate("/");
+    // redirect to login
+    navigate("/");
 
-    } catch (error) {
-      console.log(error);
-      alert(
-        error.response?.data?.message ||
-        error.message ||
-        "Something went wrong"
-      );
-    }
-  };
+  } catch (error) {
+    console.log(error);
+    alert(
+      error.response?.data?.message ||
+      error.message ||
+      "Something went wrong"
+    );
+  }
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200">

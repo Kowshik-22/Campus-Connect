@@ -394,7 +394,10 @@ function Dashboard() {
 
   const fetchPosts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/posts/all");
+      // const res = await axios.get("http://localhost:5000/api/posts/all");
+      const res = await axios.get(
+  "https://campus-connect-backend-uq59.onrender.com/api/posts/all"
+);
       const following = user.following || [];
       const filteredPosts = res.data.filter(
         (post) =>
@@ -409,9 +412,13 @@ function Dashboard() {
 
   const fetchNotifCount = async () => {
     try {
+      // const res = await axios.get(
+      //   `http://localhost:5000/api/notifications/count/${user._id}`
+      // );
       const res = await axios.get(
-        `http://localhost:5000/api/notifications/count/${user._id}`
-      );
+  `https://campus-connect-backend-uq59.onrender.com/api/notifications/count/${user._id}`
+);
+
       setNotifCount(res.data.count);
     } catch (error) {
       console.log(error);
@@ -420,9 +427,13 @@ function Dashboard() {
 
   const fetchChatCount = async () => {
     try {
+      // const res = await axios.get(
+      //   `http://localhost:5000/api/notifications/${user._id}`
+      // );
       const res = await axios.get(
-        `http://localhost:5000/api/notifications/${user._id}`
-      );
+  `https://campus-connect-backend-uq59.onrender.com/api/notifications/${user._id}`
+);
+
       const count = res.data.filter(
         (n) => n.type === "message" && !n.isRead
       ).length;
@@ -442,22 +453,37 @@ function Dashboard() {
         const formData = new FormData();
         formData.append("image", file);
 
+        // const uploadRes = await axios.post(
+        //   "http://localhost:5000/api/upload/post",
+        //   formData
+        // );
         const uploadRes = await axios.post(
-          "http://localhost:5000/api/upload/post",
-          formData
-        );
+  "https://campus-connect-backend-uq59.onrender.com/api/upload/post",
+  formData
+);
 
         imagePath = uploadRes.data.filePath;
       }
 
-      await axios.post("http://localhost:5000/api/posts/create", {
-        content,
-        image: imagePath,
-        userId: user._id,
-        userName: user.name,
-        userProfilePic: user.profilePic || "",
-        isAnonymous,
-      });
+      // await axios.post("http://localhost:5000/api/posts/create", {
+      //   content,
+      //   image: imagePath,
+      //   userId: user._id,
+      //   userName: user.name,
+      //   userProfilePic: user.profilePic || "",
+      //   isAnonymous,
+      // });
+      await axios.post(
+  "https://campus-connect-backend-uq59.onrender.com/api/posts/create",
+  {
+    content,
+    image: imagePath,
+    userId: user._id,
+    userName: user.name,
+    userProfilePic: user.profilePic || "",
+    isAnonymous,
+  }
+);
 
       setContent("");
       setFile(null);
@@ -469,35 +495,71 @@ function Dashboard() {
     }
   };
 
+  // const handleLike = async (id) => {
+  //   await axios.put(`http://localhost:5000/api/posts/like/${id}`, {
+  //     userId: user._id,
+  //     userName: user.name,
+  //   });
+  //   fetchPosts();
+  //   fetchNotifCount();
+  //   fetchChatCount();
+  // };
   const handleLike = async (id) => {
-    await axios.put(`http://localhost:5000/api/posts/like/${id}`, {
+  await axios.put(
+    `https://campus-connect-backend-uq59.onrender.com/api/posts/like/${id}`,
+    {
       userId: user._id,
       userName: user.name,
-    });
-    fetchPosts();
-    fetchNotifCount();
-    fetchChatCount();
-  };
+    }
+  );
 
+  fetchPosts();
+  fetchNotifCount();
+  fetchChatCount();
+};
+
+  // const handleDelete = async (id) => {
+  //   await axios.delete(`http://localhost:5000/api/posts/${id}`);
+  //   fetchPosts();
+  // };
   const handleDelete = async (id) => {
-    await axios.delete(`http://localhost:5000/api/posts/${id}`);
-    fetchPosts();
-  };
+  await axios.delete(
+    `https://campus-connect-backend-uq59.onrender.com/api/posts/${id}`
+  );
+  fetchPosts();
+};
 
+  // const handleComment = async (postId) => {
+  //   const text = comments[postId];
+  //   if (!text) return;
+
+  //   await axios.put(`http://localhost:5000/api/posts/comment/${postId}`, {
+  //     userId: user._id,
+  //     userName: user.name,
+  //     text,
+  //     isAnonymous: false,
+  //   });
+
+  //   setComments({ ...comments, [postId]: "" });
+  //   fetchPosts();
+  // };
   const handleComment = async (postId) => {
-    const text = comments[postId];
-    if (!text) return;
+  const text = comments[postId];
+  if (!text) return;
 
-    await axios.put(`http://localhost:5000/api/posts/comment/${postId}`, {
+  await axios.put(
+    `https://campus-connect-backend-uq59.onrender.com/api/posts/comment/${postId}`,
+    {
       userId: user._id,
       userName: user.name,
       text,
       isAnonymous: false,
-    });
+    }
+  );
 
-    setComments({ ...comments, [postId]: "" });
-    fetchPosts();
-  };
+  setComments({ ...comments, [postId]: "" });
+  fetchPosts();
+};
 
   useEffect(() => {
     fetchPosts();
@@ -637,13 +699,14 @@ function Dashboard() {
 
               <p>{post.content}</p>
 
+              
               {post.image && (
-                <img
-                  src={`http://localhost:5000/${post.image}`}
-                  className="w-full rounded mt-2"
-                  alt=""
-                />
-              )}
+  <img
+    src={`https://campus-connect-backend-uq59.onrender.com/${post.image}`}
+    className="w-full rounded mt-2"
+    alt=""
+  />
+)}
 
               <div className="flex justify-between mt-3">
                 <button onClick={() => handleLike(post._id)}>

@@ -11,29 +11,53 @@ function ResetPassword() {
 
   const email = location.state?.email;
 
+  // const handleReset = async () => {
+  //   if (!otp || !newPassword) {
+  //     alert("Fill all fields");
+  //     return;
+  //   }
+
+  //   try {
+  //     await axios.post(
+  //       "http://localhost:5000/api/users/reset-password",
+  //       {
+  //         email,
+  //         otp,
+  //         newPassword,
+  //       }
+  //     );
+
+  //     alert("Password reset successful 🎉");
+  //     navigate("/");
+
+  //   } catch (error) {
+  //     alert(error.response?.data || "Reset failed ❌");
+  //   }
+  // };
+
   const handleReset = async () => {
-    if (!otp || !newPassword) {
-      alert("Fill all fields");
-      return;
-    }
+  if (!otp || !newPassword) {
+    alert("Fill all fields");
+    return;
+  }
 
-    try {
-      await axios.post(
-        "http://localhost:5000/api/users/reset-password",
-        {
-          email,
-          otp,
-          newPassword,
-        }
-      );
+  try {
+    await axios.post(
+      "https://campus-connect-backend-uq59.onrender.com/api/users/reset-password",
+      {
+        email,
+        otp,
+        newPassword,
+      }
+    );
 
-      alert("Password reset successful 🎉");
-      navigate("/");
+    alert("Password reset successful 🎉");
+    navigate("/");
 
-    } catch (error) {
-      alert(error.response?.data || "Reset failed ❌");
-    }
-  };
+  } catch (error) {
+    alert(error.response?.data || "Reset failed ❌");
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
