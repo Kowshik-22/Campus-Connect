@@ -108,6 +108,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+const BASE_URL = "https://campus-connect-backend-uq59.onrender.com";
 
 function Search() {
   const [query, setQuery] = useState("");
